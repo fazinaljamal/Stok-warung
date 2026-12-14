@@ -13,9 +13,9 @@ function App() {
   const [products, setProducts] = useLocalStorage('stok-warung-products', initialProducts)
 
   return (
-    <div className="min-h-screen bg-[#F7F8F6] text-[#17211F]">
+    <div className="min-h-screen bg-[#F7F8FC] text-[#172033]">
       <Navbar />
-      <main className="min-h-[calc(100vh-4.25rem)] lg:min-h-screen lg:pl-[96px]">
+      <main className="min-h-[calc(100vh-4.25rem)] lg:min-h-screen lg:pl-[248px]">
         <Routes>
           <Route path="/" element={<Dashboard products={products} />} />
           <Route path="/explore" element={<Explore products={products} />} />

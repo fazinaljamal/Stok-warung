@@ -30,7 +30,7 @@ export default function Explore({ products }) {
     <div className="mx-auto max-w-[1500px] px-4 py-7 sm:px-6 sm:py-9 xl:px-9">
       <PageHeader eyebrow="Katalog toko" title="Daftar produk" description="Cari produk, periksa ketersediaan, dan lihat informasi lengkapnya." />
 
-      <section className="mt-7 rounded-2xl border border-[#E2E7E4] bg-white p-4 sm:p-5" aria-label="Filter katalog">
+      <section className="mt-7 rounded-2xl border border-[#E6E9F2] bg-white p-4 sm:p-5" aria-label="Filter katalog">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2" aria-label="Filter stok">
             {stockFilters.map((filter) => {
@@ -42,7 +42,7 @@ export default function Explore({ products }) {
                   aria-pressed={isActive}
                   onClick={() => setStockFilter(filter.value)}
                   className={`min-h-10 rounded-xl px-3.5 text-sm font-semibold transition-colors ${
-                    isActive ? 'bg-[#1F2937] text-white' : 'bg-[#F3F6F4] text-[#65716D] hover:bg-[#E8F3EF]'
+                    isActive ? 'bg-[#172554] text-white' : 'bg-[#F5F7FB] text-[#65718A] hover:bg-[#EEF2FF]'
                   }`}
                 >
                   {filter.label}
@@ -60,14 +60,14 @@ export default function Explore({ products }) {
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Cari nama produk..."
                 aria-label="Cari nama produk"
-                className="min-h-11 w-full rounded-xl border border-[#DDE4E0] bg-white pl-10 pr-3 text-sm text-[#17211F] outline-none transition focus:border-[#147D68] focus:ring-2 focus:ring-[#147D68]/15"
+                className="min-h-11 w-full rounded-xl border border-[#DDE3F0] bg-white pl-10 pr-3 text-sm text-[#172033] outline-none transition focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/15"
               />
             </label>
             <select
               value={categoryFilter}
               onChange={(event) => setCategoryFilter(event.target.value)}
               aria-label="Filter kategori"
-              className="min-h-11 rounded-xl border border-[#DDE4E0] bg-white px-3.5 text-sm font-medium text-[#65716D] outline-none focus:border-[#147D68] focus:ring-2 focus:ring-[#147D68]/15"
+              className="min-h-11 rounded-xl border border-[#DDE3F0] bg-white px-3.5 text-sm font-medium text-[#65718A] outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/15"
             >
               <option value="semua">Semua kategori</option>
               {categories.map((category) => <option key={category} value={category}>{category}</option>)}
@@ -89,7 +89,7 @@ export default function Explore({ products }) {
             <Link
               key={product.id}
               to={`/explore/${product.id}`}
-              className="group overflow-hidden rounded-2xl border border-[#E2E7E4] bg-white transition-colors hover:border-[#83BFAF]"
+              className="group overflow-hidden rounded-2xl border border-[#E6E9F2] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A5B4FC] hover:shadow-[0_14px_30px_rgba(45,55,72,0.08)]"
             >
               <div className="relative">
                 <ProductImage product={product} className="aspect-[1.65] w-full" />
@@ -101,7 +101,7 @@ export default function Explore({ products }) {
               <div className="p-4">
                 <div className="flex items-start justify-between gap-3">
                   <h2 className="min-h-11 font-bold leading-5 text-[#29262d]">{product.nama}</h2>
-                  <ArrowUpRight size={17} className="mt-0.5 shrink-0 text-[#94A09B] transition-colors group-hover:text-[#147D68]" aria-hidden="true" />
+                  <ArrowUpRight size={17} className="mt-0.5 shrink-0 text-[#94A09B] transition-colors group-hover:text-[#4F46E5]" aria-hidden="true" />
                 </div>
                 <div className="mt-3 flex items-end justify-between border-t border-[#EDF0EE] pt-3">
                   <p className="text-xs text-[#7C8984]">Stok <strong className="ml-1 text-sm tabular-nums text-[#31413C]">{product.stok}</strong></p>

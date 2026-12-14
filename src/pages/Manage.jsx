@@ -55,7 +55,7 @@ export default function Manage({ products, setProducts }) {
           <button
             type="button"
             onClick={() => { setEditingProduct(null); setFormOpen(true) }}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#147D68] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#106B5A]"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#4F46E5] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#4338CA]"
           >
             <Plus size={18} />
             Tambah produk
@@ -64,21 +64,21 @@ export default function Manage({ products, setProducts }) {
       />
 
       <section className="mt-7 grid gap-3 sm:grid-cols-3" aria-label="Ringkasan inventaris">
-        <div className="rounded-2xl border border-[#E2E7E4] bg-white p-4">
+        <div className="rounded-2xl border border-[#E6E9F2] bg-white p-4">
           <p className="text-sm font-medium text-[#7C8984]">Total produk</p>
           <p className="mt-1 text-2xl font-bold tabular-nums text-[#17211F]">{products.length}</p>
         </div>
-        <div className="rounded-2xl border border-[#E2E7E4] bg-white p-4">
+        <div className="rounded-2xl border border-[#E6E9F2] bg-white p-4">
           <p className="text-sm font-medium text-[#7C8984]">Stok menipis</p>
           <p className="mt-1 text-2xl font-bold tabular-nums text-[#a66a11]">{lowStock}</p>
         </div>
-        <div className="rounded-2xl border border-[#E2E7E4] bg-white p-4">
+        <div className="rounded-2xl border border-[#E6E9F2] bg-white p-4">
           <p className="text-sm font-medium text-[#7C8984]">Produk habis</p>
           <p className="mt-1 text-2xl font-bold tabular-nums text-[#bd371b]">{outOfStock}</p>
         </div>
       </section>
 
-      <section className="mt-5 overflow-hidden rounded-2xl border border-[#E2E7E4] bg-white" aria-label="Daftar inventaris">
+      <section className="mt-5 overflow-hidden rounded-2xl border border-[#E6E9F2] bg-white" aria-label="Daftar inventaris">
         <div className="flex items-center justify-between border-b border-[#EDF0EE] px-5 py-4 sm:px-6">
           <div>
             <h2 className="font-bold text-[#17211F]">Semua produk</h2>

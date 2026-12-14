@@ -10,14 +10,14 @@ export default function StockChart({ products }) {
       {
         label: 'Stok tersedia',
         data: products.map((product) => product.stok),
-        backgroundColor: '#147D68',
+        backgroundColor: '#4F46E5',
         borderRadius: 5,
         maxBarThickness: 38,
       },
       {
         label: 'Batas minimum',
         data: products.map((product) => product.batasMinimum),
-        backgroundColor: '#C4CDC8',
+        backgroundColor: '#BCC5DA',
         borderRadius: 5,
         maxBarThickness: 38,
       },
@@ -27,24 +27,31 @@ export default function StockChart({ products }) {
   const options = {
     responsive: true,
     maintainAspectRatio: false,
+    interaction: {
+      mode: 'index',
+      intersect: false,
+    },
     plugins: {
       legend: {
         position: 'bottom',
-        labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8, boxHeight: 8, padding: 20, color: '#64716b' },
+        labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8, boxHeight: 8, padding: 20, color: '#65718A', font: { size: 11, weight: '600' } },
       },
       tooltip: {
-        backgroundColor: '#17211f',
-        padding: 12,
-        cornerRadius: 8,
-        titleFont: { weight: '600' },
+        backgroundColor: '#172033',
+        padding: 14,
+        cornerRadius: 10,
+        titleFont: { size: 12, weight: '700' },
+        bodyFont: { size: 11 },
+        boxPadding: 5,
+        usePointStyle: true,
       },
     },
     scales: {
       y: {
         beginAtZero: true,
         border: { display: false },
-        grid: { color: '#edf0ed' },
-        ticks: { precision: 0, color: '#7c8781', padding: 8 },
+        grid: { color: '#EDF0F6' },
+        ticks: { precision: 0, color: '#7C869C', padding: 8 },
       },
       x: {
         border: { display: false },

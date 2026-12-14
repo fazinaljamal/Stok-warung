@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { X } from 'lucide-react'
 import { getProductImage } from '../data/products'
 
-const fieldClass = 'mt-1.5 w-full rounded-xl border border-[#DDE4E0] bg-white px-3.5 py-3 text-sm text-[#17211F] outline-none transition focus:border-[#147D68] focus:ring-2 focus:ring-[#147D68]/15'
+const fieldClass = 'mt-1.5 w-full rounded-xl border border-[#DDE3F0] bg-white px-3.5 py-3 text-sm text-[#172033] outline-none transition focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/15'
 
 export default function ProductForm({ product, onSave, onCancel }) {
   const [values, setValues] = useState(() => ({
@@ -69,7 +69,7 @@ export default function ProductForm({ product, onSave, onCancel }) {
       >
         <div className="mb-6 flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#147D68]">{product ? 'Ubah data' : 'Produk baru'}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#4F46E5]">{product ? 'Ubah data' : 'Produk baru'}</p>
             <h2 id="product-form-title" className="mt-1 text-xl font-bold tracking-tight text-[#17211F]">
               {product ? 'Edit produk' : 'Tambah produk'}
             </h2>
@@ -118,7 +118,7 @@ export default function ProductForm({ product, onSave, onCancel }) {
             <button type="button" onClick={onCancel} className="min-h-11 rounded-xl border border-[#dedde0] px-4 py-2.5 text-sm font-bold text-[#514d54] transition-colors hover:bg-[#f7f6f7]">
               Batal
             </button>
-            <button type="submit" className="min-h-11 rounded-xl bg-[#147D68] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#106B5A]">
+            <button type="submit" className="min-h-11 rounded-xl bg-[#4F46E5] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#4338CA]">
               {product ? 'Simpan perubahan' : 'Simpan produk'}
             </button>
           </div>
