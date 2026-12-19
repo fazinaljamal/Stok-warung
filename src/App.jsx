@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import { useLocalStorage } from './hooks/useLocalStorage'
 import { initialProducts } from './data/products'
@@ -11,16 +11,17 @@ import NotFound from './pages/NotFound'
 
 function App() {
   const [products, setProducts] = useLocalStorage('stok-warung-products', initialProducts)
+  const location = useLocation()
 
   return (
-    <div className="min-h-screen bg-[#F7F8FC] text-[#172033]">
-      <Navbar />
-      <main className="min-h-[calc(100vh-4.25rem)] lg:min-h-screen lg:pl-[248px]">
+    <div className="min-h-screen overflow-x-hidden bg-[#F7F6F3] text-[#1C1917]">
+      <Navbar products={products} />
+      <main className="min-h-screen pt-14 lg:pl-64">
         <Routes>
           <Route path="/" element={<Dashboard products={products} />} />
           <Route path="/explore" element={<Explore products={products} />} />
           <Route path="/explore/:id" element={<ProductDetail products={products} />} />
-          <Route path="/manage" element={<Manage products={products} setProducts={setProducts} />} />
+          <Route path="/manage" element={<Manage key={location.key} products={products} setProducts={setProducts} />} />
           <Route path="/about" element={<About />} />
           <Route path="/home" element={<Navigate to="/" replace />} />
           <Route path="*" element={<NotFound />} />

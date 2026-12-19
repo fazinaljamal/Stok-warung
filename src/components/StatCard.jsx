@@ -7,7 +7,7 @@ export default function StatCard({ label, value, detail, icon: Icon, tone = 'gre
       icon: 'bg-white/10 text-white',
     },
     orange: {
-      card: 'border-[#4F46E5] bg-[#4F46E5] text-white',
+      card: 'border-[#C2410C] bg-[#C2410C] text-white',
       label: 'text-white/80',
       detail: 'border-white/25 text-white/75',
       icon: 'bg-white/15 text-white',

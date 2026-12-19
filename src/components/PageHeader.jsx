@@ -3,13 +3,13 @@ export default function PageHeader({ eyebrow, title, description, action }) {
     <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
       <div>
         {eyebrow && (
-          <p className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#4F46E5]">
-            <span className="size-1.5 rounded-full bg-[#4F46E5]" aria-hidden="true" />
+          <p className="mb-3 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-[#57534E]">
+            <span className="size-1.5 rounded-full bg-[#C2410C]" aria-hidden="true" />
             {eyebrow}
           </p>
         )}
-        <h1 className="text-[2rem] font-bold leading-tight tracking-[-0.04em] text-[#17211F] sm:text-[2.5rem]">{title}</h1>
-        {description && <p className="mt-3 max-w-2xl text-[15px] leading-7 text-[#7C8984]">{description}</p>}
+        <h1 className="text-xl font-semibold leading-tight tracking-tight text-[#1C1917] sm:text-2xl">{title}</h1>
+        {description && <p className="mt-2 max-w-2xl text-sm leading-6 text-[#57534E]">{description}</p>}
       </div>
       {action}
     </div>

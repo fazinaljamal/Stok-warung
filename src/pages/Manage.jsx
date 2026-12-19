@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Plus, Pencil, Trash2 } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
 import ProductForm from '../components/ProductForm'
@@ -7,8 +8,10 @@ import StatusBadge from '../components/StatusBadge'
 import { getProductStatus } from '../data/products'
 
 export default function Manage({ products, setProducts }) {
-  const [formOpen, setFormOpen] = useState(false)
+  const [searchParams] = useSearchParams()
+  const [formOpen, setFormOpen] = useState(() => searchParams.get('action') === 'tambah')
   const [editingProduct, setEditingProduct] = useState(null)
+  const [deleteProductTarget, setDeleteProductTarget] = useState(null)
 
   function closeForm() {
     setFormOpen(false)
@@ -38,15 +41,19 @@ export default function Manage({ products, setProducts }) {
   }
 
   function deleteProduct(product) {
-    const confirmed = window.confirm(`Hapus ${product.nama} dari inventaris? Tindakan ini tidak dapat dibatalkan.`)
-    if (confirmed) setProducts((current) => current.filter((item) => item.id !== product.id))
+    setDeleteProductTarget(product)
+  }
+
+  function confirmDelete() {
+    setProducts((current) => current.filter((item) => item.id !== deleteProductTarget.id))
+    setDeleteProductTarget(null)
   }
 
   const lowStock = products.filter((product) => product.status === 'rendah').length
   const outOfStock = products.filter((product) => product.status === 'habis').length
 
   return (
-    <div className="mx-auto max-w-[1500px] px-4 py-7 sm:px-6 sm:py-9 xl:px-9">
+    <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
       <PageHeader
         eyebrow="Inventaris toko"
         title="Kelola produk"
@@ -55,7 +62,7 @@ export default function Manage({ products, setProducts }) {
           <button
             type="button"
             onClick={() => { setEditingProduct(null); setFormOpen(true) }}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#4F46E5] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#4338CA]"
+            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-[#1C1917] px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-[#292524]"
           >
             <Plus size={18} />
             Tambah produk
@@ -64,28 +71,28 @@ export default function Manage({ products, setProducts }) {
       />
 
       <section className="mt-7 grid gap-3 sm:grid-cols-3" aria-label="Ringkasan inventaris">
-        <div className="rounded-2xl border border-[#E6E9F2] bg-white p-4">
-          <p className="text-sm font-medium text-[#7C8984]">Total produk</p>
-          <p className="mt-1 text-2xl font-bold tabular-nums text-[#17211F]">{products.length}</p>
+        <div className="rounded-xl border border-[#E5E2DC] bg-white p-4">
+          <p className="text-sm font-medium text-[#78716C]">Total produk</p>
+          <p className="mt-1 text-2xl font-bold tabular-nums text-[#1C1917]">{products.length}</p>
         </div>
-        <div className="rounded-2xl border border-[#E6E9F2] bg-white p-4">
-          <p className="text-sm font-medium text-[#7C8984]">Stok menipis</p>
+        <div className="rounded-xl border border-[#E5E2DC] bg-white p-4">
+          <p className="text-sm font-medium text-[#78716C]">Stok menipis</p>
           <p className="mt-1 text-2xl font-bold tabular-nums text-[#a66a11]">{lowStock}</p>
         </div>
-        <div className="rounded-2xl border border-[#E6E9F2] bg-white p-4">
-          <p className="text-sm font-medium text-[#7C8984]">Produk habis</p>
+        <div className="rounded-xl border border-[#E5E2DC] bg-white p-4">
+          <p className="text-sm font-medium text-[#78716C]">Produk habis</p>
           <p className="mt-1 text-2xl font-bold tabular-nums text-[#bd371b]">{outOfStock}</p>
         </div>
       </section>
 
-      <section className="mt-5 overflow-hidden rounded-2xl border border-[#E6E9F2] bg-white" aria-label="Daftar inventaris">
+      <section className="mt-5 overflow-hidden rounded-xl border border-[#E5E2DC] bg-white" aria-label="Daftar inventaris">
         <div className="flex items-center justify-between border-b border-[#EDF0EE] px-5 py-4 sm:px-6">
           <div>
-            <h2 className="font-bold text-[#17211F]">Semua produk</h2>
-            <p className="mt-1 text-sm text-[#7C8984]">Perubahan disimpan otomatis di browser.</p>
+            <h2 className="font-bold text-[#1C1917]">Semua produk</h2>
+            <p className="mt-1 text-sm text-[#78716C]">Perubahan disimpan otomatis di browser.</p>
           </div>
         </div>
-        <div className="hidden grid-cols-[minmax(0,2fr)_minmax(110px,.7fr)_minmax(120px,.8fr)_minmax(110px,.7fr)_110px] gap-4 border-b border-[#EDF0EE] bg-[#F7F9F8] px-6 py-3 text-[11px] font-bold uppercase tracking-[0.1em] text-[#7C8984] md:grid">
+        <div className="hidden grid-cols-[minmax(0,2fr)_minmax(110px,.7fr)_minmax(120px,.8fr)_minmax(110px,.7fr)_110px] gap-4 border-b border-[#EDF0EE] bg-[#F7F9F8] px-6 py-3 text-[11px] font-bold uppercase tracking-[0.1em] text-[#78716C] md:grid">
           <span>Produk</span><span>Stok</span><span>Harga</span><span>Status</span><span className="text-right">Aksi</span>
         </div>
 
@@ -139,6 +146,21 @@ export default function Manage({ products, setProducts }) {
       </section>
 
       {formOpen && <ProductForm product={editingProduct} onSave={saveProduct} onCancel={closeForm} />}
+
+      {deleteProductTarget && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-[#1C1917]/40 p-4 backdrop-blur-[2px]" role="presentation">
+          <section role="alertdialog" aria-modal="true" aria-labelledby="delete-title" className="w-full max-w-sm rounded-xl border border-[#E5E2DC] bg-white p-5 shadow-sm">
+            <h2 id="delete-title" className="text-base font-semibold text-[#1C1917]">Hapus produk?</h2>
+            <p className="mt-2 text-sm leading-6 text-[#57534E]">
+              <strong className="text-[#44403C]">{deleteProductTarget.nama}</strong> akan dihapus dari inventaris. Tindakan ini tidak dapat dibatalkan.
+            </p>
+            <div className="mt-5 flex justify-end gap-2">
+              <button type="button" onClick={() => setDeleteProductTarget(null)} className="min-h-10 rounded-lg border border-[#E5E2DC] px-3 text-sm font-medium text-[#44403C]">Batal</button>
+              <button type="button" onClick={confirmDelete} className="min-h-10 rounded-lg bg-[#BE123C] px-3 text-sm font-medium text-white hover:bg-[#9F1239]">Hapus</button>
+            </div>
+          </section>
+        </div>
+      )}
     </div>
   )
 }

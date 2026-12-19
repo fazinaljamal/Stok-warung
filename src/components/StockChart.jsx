@@ -10,7 +10,7 @@ export default function StockChart({ products }) {
       {
         label: 'Stok tersedia',
         data: products.map((product) => product.stok),
-        backgroundColor: '#4F46E5',
+        backgroundColor: '#C2410C',
         borderRadius: 5,
         maxBarThickness: 38,
       },
@@ -34,10 +34,10 @@ export default function StockChart({ products }) {
     plugins: {
       legend: {
         position: 'bottom',
-        labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8, boxHeight: 8, padding: 20, color: '#65718A', font: { size: 11, weight: '600' } },
+        labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8, boxHeight: 8, padding: 20, color: '#78716C', font: { size: 11, weight: '600' } },
       },
       tooltip: {
-        backgroundColor: '#172033',
+        backgroundColor: '#1C1917',
         padding: 14,
         cornerRadius: 10,
         titleFont: { size: 12, weight: '700' },
@@ -50,8 +50,8 @@ export default function StockChart({ products }) {
       y: {
         beginAtZero: true,
         border: { display: false },
-        grid: { color: '#EDF0F6' },
-        ticks: { precision: 0, color: '#7C869C', padding: 8 },
+        grid: { color: '#E7E5E4' },
+        ticks: { precision: 0, color: '#78716C', padding: 8 },
       },
       x: {
         border: { display: false },

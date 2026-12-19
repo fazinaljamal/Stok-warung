@@ -3,7 +3,7 @@ import { Doughnut } from 'react-chartjs-2'
 
 ChartJS.register(ArcElement, Tooltip, Legend)
 
-const colors = ['#4F46E5', '#2563EB', '#818CF8', '#93C5FD', '#64748B', '#C7D2FE']
+const colors = ['#C2410C', '#C2410C', '#818CF8', '#93C5FD', '#57534E', '#C7D2FE']
 
 export default function CategoryChart({ products }) {
   const counts = products.reduce((result, product) => {
@@ -32,7 +32,7 @@ export default function CategoryChart({ products }) {
     plugins: {
       legend: {
         position: 'bottom',
-        labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8, boxHeight: 8, padding: 16, color: '#65718A', font: { size: 11, weight: '600' } },
+        labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8, boxHeight: 8, padding: 16, color: '#78716C', font: { size: 11, weight: '600' } },
       },
       tooltip: {
         backgroundColor: '#242128',
